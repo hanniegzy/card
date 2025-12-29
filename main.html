@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工艺卡片管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">工艺卡片管理系统</h1>
+            <div class="nav-user">
+                <span>欢迎，{{ username }}</span>
+                <a href="/users" class="nav-link">用户管理</a>
+                <a href="/backup" class="nav-link">备份恢复</a>
+                <a href="/help" class="nav-link">帮助</a>
+                <a href="/logout" class="nav-link">退出</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 工具栏 -->
+        <div class="toolbar">
+            <button class="btn btn-success" onclick="showAddCardModal()">新建</button>
+            <button class="btn btn-primary" onclick="editSelectedCard()">修改</button>
+            <button class="btn btn-danger" onclick="deleteSelectedCard()">删除</button>
+            <button class="btn btn-warning" onclick="loadCards()">刷新</button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索位号或名称..." onkeyup="handleSearch()">
+                <button class="btn btn-info" onclick="handleSearch()">搜索</button>
+            </div>
+        </div>
+
+        <!-- 数据表格 -->
+        <div class="table-container">
+            <table class="data-table" id="cardsTable">
+                <thead>
+                    <tr>
+                        <th>位号</th>
+                        <th>名称</th>
+                        <th>单位</th>
+                        <th>正常值</th>
+                        <th>上限</th>
+                        <th>下限</th>
+                        <th>警报上限</th>
+                        <th>警报下限</th>
+                        <th>备注</th>
+                    </tr>
+                </thead>
+                <tbody id="cardsTableBody">
+                    <tr>
+                        <td colspan="9" class="loading">加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 添加/编辑卡片模态框 -->
+    <div id="cardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">新建工艺卡片</h2>
+                <span class="close" onclick="closeCardModal()">&times;</span>
+            </div>
+            <form id="cardForm" class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tag_number">位号 <span class="required">*</span>：</label>
+                        <input type="text" id="tag_number" name="tag_number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">名称 <span class="required">*</span>：</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="unit">单位：</label>
+                        <input type="text" id="unit" name="unit">
+                    </div>
+                    <div class="form-group">
+                        <label for="normal_value">正常值：</label>
+                        <input type="number" step="0.01" id="normal_value" name="normal_value">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="upper_limit">上限：</label>
+                        <input type="number" step="0.01" id="upper_limit" name="upper_limit">
+                    </div>
+                    <div class="form-group">
+                        <label for="lower_limit">下限：</label>
+                        <input type="number" step="0.01" id="lower_limit" name="lower_limit">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="alarm_upper_limit">警报上限：</label>
+                        <input type="number" step="0.01" id="alarm_upper_limit" name="alarm_upper_limit">
+                    </div>
+                    <div class="form-group">
+                        <label for="alarm_lower_limit">警报下限：</label>
+                        <input type="number" step="0.01" id="alarm_lower_limit" name="alarm_lower_limit">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="remarks">备注：</label>
+                    <textarea id="remarks" name="remarks" rows="3"></textarea>
+                </div>
+                <div id="modalErrorMessage" class="error-message"></div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">保存</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeCardModal()">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>备份恢复 - 工艺卡片管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">数据备份与恢复</h1>
+            <div class="nav-user">
+                <a href="/main" class="nav-link">返回主页</a>
+                <a href="/logout" class="nav-link">退出</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="main-container">
+        <!-- 备份操作区 -->
+        <div class="card-section">
+            <h2>创建备份</h2>
+            <div class="backup-form">
+                <div class="form-group">
+                    <label for="backupName">备份名称（可选）：</label>
+                    <input type="text" id="backupName" placeholder="留空则使用时间戳命名">
+                </div>
+                <button class="btn btn-success" onclick="createBackup()">创建备份</button>
+            </div>
+        </div>
+
+        <!-- 备份列表 -->
+        <div class="card-section">
+            <h2>备份列表</h2>
+            <button class="btn btn-warning" onclick="loadBackups()" style="margin-bottom: 15px;">刷新列表</button>
+            <div class="table-container">
+                <table class="data-table" id="backupsTable">
+                    <thead>
+                        <tr>
+                            <th>文件名</th>
+                            <th>大小</th>
+                            <th>创建时间</th>
+                            <th>修改时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="backupsTableBody">
+                        <tr>
+                            <td colspan="5" class="loading">加载中...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 警告提示 -->
+        <div class="warning-box">
+            <strong>⚠️ 注意事项：</strong>
+            <ul>
+                <li>恢复备份会覆盖当前所有数据，请谨慎操作！</li>
+                <li>建议在恢复前先创建当前数据的备份</li>
+                <li>恢复操作不可撤销</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/backup.js') }}"></script>
+</body>
+</html>
+

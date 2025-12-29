@@ -1,0 +1,16 @@
+# 工艺卡片管理系统依赖
+
+# 必需依赖
+pymysql>=1.0.2
+
+# 可选依赖（通常已包含在Python中）
+# Flask - GUI框架
+# 如果您的 Python 环境没有 tkinter，请根据系统安装：
+# Ubuntu/Debian: sudo apt-get install python3-tk
+# CentOS/RHEL: sudo yum install python3-tkinter
+# macOS: 通常已包含
+# Windows: 通常已包含
+
+# 安装方法：
+# pip install -r requirements.txt
+

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线帮助 - 工艺卡片管理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">工艺卡片管理系统 - 在线帮助</h1>
+            <div class="nav-user">
+                <a href="/main" class="nav-link">返回主页</a>
+                <a href="/logout" class="nav-link">退出</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="help-container">
+        <div class="help-content">
+            <h1>工艺卡片管理系统 - 使用帮助</h1>
+
+            <section>
+                <h2>一、系统简介</h2>
+                <p>工艺卡片管理系统是一个用于管理工艺参数的信息管理系统。系统可以记录和管理工艺卡片的各项参数，包括位号、名称、单位、正常值、上下限、警报上下限等信息。</p>
+            </section>
+
+            <section>
+                <h2>二、系统功能</h2>
+
+                <h3>1. 登录子系统</h3>
+                <ul>
+                    <li>系统采用用户名和密码验证机制</li>
+                    <li>默认管理员账号：admin</li>
+                    <li>默认管理员密码：admin123</li>
+                    <li>只有合法用户才能登录使用系统</li>
+                </ul>
+
+                <h3>2. 管理操作子系统</h3>
+                <h4>(1) 创建新的工艺卡片</h4>
+                <ul>
+                    <li>点击"新建"按钮</li>
+                    <li>填写工艺卡片信息（位号和名称为必填项）</li>
+                    <li>点击"保存"完成创建</li>
+                    <li>注意：位号必须唯一，系统会自动检查实体完整性</li>
+                </ul>
+
+                <h4>(2) 维护卡片信息</h4>
+                <ul>
+                    <li>修改：选中要修改的卡片，点击"修改"按钮</li>
+                    <li>删除：选中要删除的卡片，点击"删除"按钮</li>
+                    <li>注意：修改时位号不可更改（保证数据完整性）</li>
+                </ul>
+
+                <h4>(3) 查询卡片内容</h4>
+                <ul>
+                    <li>查看所有：点击"刷新"按钮显示所有卡片</li>
+                    <li>搜索功能：在搜索框输入关键词，支持位号和名称模糊查询</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>三、操作说明</h2>
+
+                <h3>1. 登录系统</h3>
+                <ul>
+                    <li>在登录页面输入用户名和密码</li>
+                    <li>点击"登录"按钮或按回车键登录</li>
+                </ul>
+
+                <h3>2. 主界面操作</h3>
+                <ul>
+                    <li><strong>新建</strong>：创建新的工艺卡片</li>
+                    <li><strong>修改</strong>：修改选中的工艺卡片</li>
+                    <li><strong>删除</strong>：删除选中的工艺卡片</li>
+                    <li><strong>刷新</strong>：刷新数据</li>
+                    <li><strong>搜索</strong>：在搜索框输入关键词进行搜索</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>四、注意事项</h2>
+                <ul>
+                    <li><strong>数据完整性</strong>：位号是主键，必须唯一。创建新卡片时，如果位号已存在，系统会提示错误。</li>
+                    <li><strong>数据安全</strong>：请妥善保管登录密码，定期备份数据库。</li>
+                    <li><strong>删除操作</strong>：删除操作不可恢复，请谨慎操作。</li>
+                </ul>
+            </section>
+
+            <div class="help-footer">
+                <a href="/main" class="btn btn-primary">返回主页</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
